@@ -70,6 +70,14 @@ import router from "@/router";
         localStorage.collections = JSON.stringify(collections.value)
     })
 
+    function copySeason(season) {
+        let text = ""
+        for (let episode of season.episodes) {
+            text += episode.sources[0].url + "\n"
+        }
+        navigator.clipboard.writeText(text)
+    }
+
     function copyUrlBtn(url) {
         navigator.clipboard.writeText(url)
         copySuccessSnk.value = true
@@ -199,9 +207,21 @@ import router from "@/router";
                 <v-expansion-panels color="black">
                     <v-expansion-panel v-for="season of seasons" :title="season.title">
                         <v-expansion-panel-text class="bg-black">
+                            <v-list class="bg-black">
+                                <v-list-subheader class="text-indigo-accent-1 text-center">دانلود کل فصل</v-list-subheader>
+                                <v-list-item>
+                                    <div class="source-title">دانلود با کیفیت اول</div>
+                                    <div class="float-left d-flex gap-4">
+                                        <v-btn class="bg-indigo-accent-2" @click="copySeason(season)">
+                                            <v-icon>mdi-content-copy</v-icon>
+                                        </v-btn>
+                                    </div>
 
+                                </v-list-item>
+                            </v-list>
                             <v-list v-for="episode of season.episodes" class="bg-black">
                                 <v-list-subheader class="text-indigo-accent-1 text-center">{{ episode.title }}</v-list-subheader>
+                                
                                 <v-list-item v-for="source of episode.sources">
                                     <div class="source-title">{{ source.quality === null || source.quality === "" ? "کیفیت عادی" : source.quality }}</div>
                                     <div class="float-left d-flex gap-4">
